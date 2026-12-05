@@ -71,6 +71,7 @@ def described_name(name):
     return repr(name)
 
 def group_names(resolved):
+    # type: [N: Label | str, T](_Resolved[N, T]) -> list[str]
     """Returns the group names of a resolved group set, as sorted strings.
 
     Args:
@@ -83,6 +84,7 @@ def group_names(resolved):
     return sorted_name_strs(resolved.by_name)
 
 def index_by_name_str(resolved):
+    # type: [N: Label | str, T](_Resolved[N, T]) -> dict[str, RunfilesGroupPartialInfo[T]]
     """Indexes a resolved group set by canonical name string.
 
     Useful for a packager whose user-facing configuration names groups as strings:
